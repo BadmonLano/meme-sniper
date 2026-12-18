@@ -22,7 +22,7 @@ The trading process keeps its cadence only after the owner starts it (`python bo
 
 ## Works with
 
-Sniper can be run by Grok Bot, Muse, or an agent from any of the larger SI companies: any SI agent that can read and write files and run Python works. No official partnership or endorsement is implied.
+Sniper can be run by Grok Bot, Muse, or any other agent that can read and write files and run Python. No official partnership or endorsement is implied.
 
 ## Contents
 
@@ -58,13 +58,13 @@ Four pieces that work together:
 3. **GitHub sign-in and repo attach** (`bots/sniper_github.py`). Sign in once with GitHub's device code, list your repos, and attach one to a launch.
 4. **Contribution review and uploader** (also `bots/sniper_github.py`). Scans pull requests and suggestion files from other people, queues them for **you** to review, and packages and publishes your own uploads and releases. Nothing auto-merges.
 
-Around those: an SI "brain" (Grok, OpenAI, Claude, any OpenAI-compatible endpoint, or local Ollama), alerts to your phone, a console dashboard, nightly self-review, and opt-in skill files in `skills/`. They suggest when you invoke them. They do not trade, sign, or edit the engine.
+Around those: an agent "brain" (Grok, OpenAI, Claude, any OpenAI-compatible endpoint, or local Ollama), alerts to your phone, a console dashboard, nightly self-review, and opt-in skill files in `skills/`. They suggest when you invoke them. They do not trade, sign, or edit the engine.
 
-**Who it's for:** people who run an SI agent that can read files and run Python, and who understand Solana memecoins and their risks. Skills stay opt-in.
+**Who it's for:** people who run an agent that can read files and run Python, and who understand Solana memecoins and their risks. Skills stay opt-in.
 
 ## Glossary
 
-- **SI agent:** your AI agent (hosted or local) that reads packets, decides and writes signals. Sniper executes and guards; the agent decides.
+- **Agent:** hosted or local, reads packets, decides and writes signals. Sniper executes and guards; the agent decides.
 - **Packet / card:** a JSON file the bots write to `inbox/` (or `json_relay/`) for the agent: candidates, rug-check verdicts, acks, alerts.
 - **Signal:** what the agent writes back to `json_relay/agent_signals.json` (buy, sell, set_protection_batch).
 - **Ack / confirmation:** the bot's answer to every signal (`signal_ack_*`, `trade_confirmation_*` or `signal_failure_*` with a reason), echoing your `request_id`.
@@ -173,7 +173,7 @@ Plain English rules for any agent running this drop:
 | `automations/` | Inbox prompts you can schedule: sniper lane, warden lane, misc lane, morning brief (see Quick start step 8). They do not start themselves. |
 | `rules/` | Your personal trading rules (`rules.example.md` to start). |
 | `learnings/` | Lessons the nightly review writes down. |
-| `inbox/` | Agent inbox: new cards, rejected signals, reviews, for your SI agent to read. |
+| `inbox/` | Agent inbox: new cards, rejected signals, reviews, for your agent to read. |
 | `owner_inbox/` | Owner cards: alerts and recaps meant for you. |
 | `json_relay/`, `owner_commands/`, `inbox_results/` | Requests, your commands and finished work (see [How the inbox works](#how-the-inbox-works)). |
 | `bots/tuner/meme_sniper_filter.default.json` | Shipped filter defaults. First run copies it to `meme_sniper_filter.json` (git-ignored), which the bot tunes, so `git pull` stays clean. |
@@ -204,7 +204,7 @@ Plain English rules for any agent running this drop:
 5. **Fill in `bots/.env`** in a text editor: burner wallet (`HOT_WALLET_PRIVATE_KEY`, `HOT_WALLET_ADDRESS`), RPC (`RPC_URL` / `HELIUS_API_KEY`), one brain (`LLM_MAIN` plus that provider's key), and **`SNIPER_PAPER_MODE=1` for your first run**.
 6. **Run it:** `python bots/sniper.py` (Mac/Linux: `python3 bots/sniper.py`). Pick **2 Setup wizard** first, then **1 Start Sniper**. `--help` lists the options.
 7. **Point your agent at `SETUP.md`** so it finishes setup (rules, skills, automations, alerts).
-8. **Set up your inbox checks.** Sniper only writes files; nothing gets decided until your agent checks them. Ask your agent to create one recurring task per prompt below, pasting the prompt file's text as the task (Grok Bot: a routine; Muse or other SI agents: a scheduled task, cron job or heartbeat with the file's text as the prompt). Replace `{AGENT_NAME}` / `{USER}` first, then run each once by hand and check `bot_logs/inbox_cron_audit.log`.
+8. **Set up your inbox checks.** Sniper only writes files; nothing gets decided until your agent checks them. Ask your agent to create one recurring task per prompt below, pasting the prompt file's text as the task (Grok Bot: a routine; Muse or other agents: a scheduled task, cron job or heartbeat with the file's text as the prompt). Replace `{AGENT_NAME}` / `{USER}` first, then run each once by hand and check `bot_logs/inbox_cron_audit.log`.
 
 | Prompt | Suggested frequency | Watches for |
 |---|---|---|
@@ -233,7 +233,7 @@ Wallet (key, address, optional cold wallet), RPC (URL, Helius key, Helius plan),
 Meme Sniper ships as a plugin: 11 agent skills (meme-hunter, ca-intel, forensics, gork-lore and the sub-skills) plus this repo's bots. The manifest is in `.cursor-plugin/plugin.json` (Cursor) and `.grok-plugin/plugin.json` (Grok Bot); both list the same skills.
 
 - **Cursor:** once listed, open **Customize** in the sidebar, find **meme-sniper**, then **Install** (project or user scope). To try it before then, clone this repo into `~/.cursor/plugins/local/meme-sniper`, run **Developer: Reload Window**, and check under **Customize** that the skills show up.
-- **Grok Bot or any other SI agent:** clone the repo and point your agent at `SETUP.md`. It loads the skills from `skills/` and sets up the inbox checks in `automations/`.
+- **Grok Bot or any other agent:** clone the repo and point your agent at `SETUP.md`. It loads the skills from `skills/` and sets up the inbox checks in `automations/`.
 
 The skills tell your agent how to run the bots. The bots themselves still run on your machine: follow [Quick start](#quick-start) for the install, then test them as shown below.
 

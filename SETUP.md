@@ -25,7 +25,7 @@ Have these ready before the first start. Every key goes in `bots/.env` (copy `bo
 
 - **A computer that stays on:** Windows, macOS or Linux, about 5 GB free disk. If it sleeps, trading pauses.
 - **Python 3.12+** and **git**.
-- **An AI agent** that can read files and run Python (hosted or local; section 2). Skills stay opt-in and do not start trading.
+- **An agent** that can read files and run Python (hosted or local; section 2). Skills stay opt-in and do not start trading.
 - **A new burner Solana wallet** (`HOT_WALLET_PRIVATE_KEY`, `HOT_WALLET_ADDRESS`) funded only with what you can lose. Make it fresh in any Solana wallet app and export the private key. Never use a main wallet.
 - **A Solana RPC** (`RPC_URL`, plus `HELIUS_API_KEY` if you use Helius): sign up at helius.dev, or use any Solana RPC provider. Routing: trades and wallet reads go to your RPC/Helius first; every other read is **free-first** (`RPC_FREE_URL`, default the public mainnet endpoint, with Helius via `HELIUS_API_KEY` as the fallback; turn off with `RPC_FREE_TIER=false`). So the console keeps showing chain reads even when `RPC_URL` is wrong; check the wallet line at boot to confirm your own RPC works. On a free Helius tier, 429 "too many requests" lines in the console are normal back-off, not errors.
 - **One brain:** a Grok key from console.x.ai (recommended), or OpenAI (platform.openai.com), Anthropic (console.anthropic.com), any OpenAI-compatible endpoint, or Ollama (ollama.com) running locally for free.
@@ -333,7 +333,7 @@ Ask the agent for a roast, recap or trade autopsy whenever you want instead of w
 | `/manage <ticker>` or `/leave <ticker>` | Answer an owner-position question (section 6.6) |
 | Plain text | "roast me", "recap please", "autopsy on $gork": commands are case-insensitive |
 
-Set `OWNER_ROAST_TARGETING=off` to always roast the agent (the old behaviour). `/roast` and `/recap` make one SI call each (a mixed-book roast makes two) and share a cooldown (`OWNER_ROAST_COOLDOWN_S`, default 900 s). `/autopsy` reads `bot_logs/autopsy_reports.json` and makes no SI call. On-demand answers never write the nightly packet, history or LEARNINGS, never change the 2 AM schedule and never trade. Every reply is also saved in `inbox_results/owner_replies/`.
+Set `OWNER_ROAST_TARGETING=off` to always roast the agent (the old behaviour). `/roast` and `/recap` make one model call each (a mixed-book roast makes two) and share a cooldown (`OWNER_ROAST_COOLDOWN_S`, default 900 s). `/autopsy` reads `bot_logs/autopsy_reports.json` and makes no model call. On-demand answers never write the nightly packet, history or LEARNINGS, never change the 2 AM schedule and never trade. Every reply is also saved in `inbox_results/owner_replies/`.
 
 Pick a source with `OWNER_COMMANDS` (wizard > Owner Commands, or `.env`):
 
@@ -352,7 +352,7 @@ If a token bag shows up in the wallet that the bot did not buy (you bought it by
 
 | Answer | What happens |
 |---|---|
-| `/manage pepe` (owner commands) or the SI relays `{"action": "owner_position", "id": "...", "decision": "manage"}` | Booked as a flip position that exits on stop-loss, take-profit and trail only. It skips the max-hold time exit unless `OWNER_POS_TIME_EXIT=on`. Rug and liquidity protections still apply. Cost basis is unknown, so P&L counts from the mark. |
+| `/manage pepe` (owner commands) or the agent relays `{"action": "owner_position", "id": "...", "decision": "manage"}` | Booked as a flip position that exits on stop-loss, take-profit and trail only. It skips the max-hold time exit unless `OWNER_POS_TIME_EXIT=on`. Rug and liquidity protections still apply. Cost basis is unknown, so P&L counts from the mark. |
 | `/leave pepe` or `"decision": "leave"` | Stays yours on the holdings ledger. Holding alerts only; the bot never sells it. |
 | No answer within `OWNER_POS_TIMEOUT_MIN` (default 30) | The bot manages it and sends an alert saying so. |
 
@@ -495,9 +495,9 @@ Keep every chain behind its own switch, off by default, and tell the owner befor
 
 ## Tips
 
-- **Do at least one trade with your SI start to finish.** Open, manage, close, then read the lesson `learnings_writer` logs in `learnings/LEARNINGS.md`. Trading alongside your SI is the fastest way it learns, it helps you both find new strategies, and it keeps the system evolving with a market that never stops changing.
+- **Do at least one trade with your agent start to finish.** Open, manage, close, then read the lesson `learnings_writer` logs in `learnings/LEARNINGS.md`. Trading alongside your agent is the fastest way it learns, it helps you both find new strategies, and it keeps the system evolving with a market that never stops changing.
 - **It doesn't have to run 24/7.** Trading sessions are fine: turn it on when you want to trade, off when you're done.
 - **Start small, on a burner.** One buy and one sell at the smallest size first, from a fresh burner wallet that holds only what you can lose.
-- **Keep the Telegram chat private.** Alerts and owner commands go to `TELEGRAM_CHAT_ID`; use a private chat only you (and your SI) can read.
+- **Keep the Telegram chat private.** Alerts and owner commands go to `TELEGRAM_CHAT_ID`; use a private chat only you (and your agent) can read.
 - **Read the acks and declines.** Every signal gets an answer in the inbox (`signal_ack`, `trade_confirmation`, `signal_failure`); a decline carries its reason. Fix the reason, don't resend with tweaked numbers.
 - **Don't be afraid to build something better.** If you figure out how to make it twice as good, build it simple. That's the fastest way to keep up with an ever-changing market. Contributions welcome.
